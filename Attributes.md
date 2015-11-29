@@ -5,9 +5,9 @@ By default, protobuf-net uses attributes for configuration. Note that in v2 ever
 
 Protobuf-net expects contract types to be explicitly marked as such; types can be marked `[ProtoContract]`, `[DataContract]` or `[XmlType]` for this purpose (`[Serializable]` is not required and is not used). `[ProtoContract]`, as the library-specific attribute, allows more control:
 
-    `SkipConstructor` - suppresses the type's constructor during deserialization
-    `UseProtomembersOnly` - in a type marked with multiple attributes, ignore any members not explicity marked with `[ProtoMember]`
-    `IgnoreListHandling` - even if the type looks like a list (`IEnumerable[<T>]` and `Add()`), use "instance" rules, not "list" rules 
+* `SkipConstructor` - suppresses the type's constructor during deserialization
+* `UseProtomembersOnly` - in a type marked with multiple attributes, ignore any members not explicity marked with `[ProtoMember]`
+* `IgnoreListHandling` - even if the type looks like a list (`IEnumerable[<T>]` and `Add()`), use "instance" rules, not "list" rules 
 
 (and some more advanced properties relating to automatically inferring contracts)
 ## Members
@@ -20,16 +20,16 @@ Individual members can also be marked with `[DefaultValue]`, which is one of sev
 
 [ProtoMember] has a range of specific settings for advanced functionality:
 
-    `DataFormat` - request a specific [format](https://developers.google.com/protocol-buffers/docs/proto#scalar) to be used when possible, for people familiar with the protobuf specification; common uses:
-        indicate that an int should use fixed-width or zig-zag encoding
-        serialize a nested object using "groups" rather than "nested" encoding; google prefer "nested" (see "groups", [here](https://developers.google.com/protocol-buffers/docs/proto#nested)), but "groups" can be more efficient, especially for large sub-objects 
-    `IsRequired` - if true, `[DefaultValue]` is ignored; in future releases this may also be used to support full enforcement checks at the point of serialization/deserialization
-    `IsPacked` - packed encoding is a different layout that is especially efficient for arrays/lists of primitives like `int` - see "packed", [here](https://developers.google.com/protocol-buffers/docs/proto#options)
-    `OverwriteList` - protobuf is _defined_ as an appendable format; as such, lists are not wiped when deserializing. If your constructor populates a list/array by default, setting this to true will force protobuf-net to ignore the existing values; this does make it non-appendable, though. Other alternative options include:
-        suppressing the constructor
-        using a before-deserialization callback to clear the list 
-    `AsReference` - enables reference tracking of the sub-object; this uses a **very different** serialization layout, but will only serialize that object **once** (giving it a unique token for referencing). This allows full-graph support for otherwise cyclic graphs. This can also be used to great effect to efficiently store common strings that are otherwise repeated many times in the data
-    `DynamicType` - stores additional Type information with the type (by default it includes the `AssemblyQualifiedName`, although this can be controlled by the user). This makes it possible to serialize weak models, i.e. where object is used for property members, however currently this is limited to **contract** types (not primitives), and does not work for types with inheritance (these limitations may be removed at a later time). Like with `AsReference`, this uses a very different layout format 
+* `DataFormat` - request a specific [format](https://developers.google.com/protocol-buffers/docs/proto#scalar) to be used when possible, for people familiar with the protobuf specification; common uses:
+ + indicate that an int should use fixed-width or zig-zag encoding
+ + serialize a nested object using "groups" rather than "nested" encoding; google prefer "nested" (see "groups", [here](https://developers.google.com/protocol-buffers/docs/proto#nested)), but "groups" can be more efficient, especially for large sub-objects 
+* `IsRequired` - if true, `[DefaultValue]` is ignored; in future releases this may also be used to support full enforcement checks at the point of serialization/deserialization
+* `IsPacked` - packed encoding is a different layout that is especially efficient for arrays/lists of primitives like `int` - see "packed", [here](https://developers.google.com/protocol-buffers/docs/proto#options)
+* `OverwriteList` - protobuf is _defined_ as an appendable format; as such, lists are not wiped when deserializing. If your constructor populates a list/array by default, setting this to true will force protobuf-net to ignore the existing values; this does make it non-appendable, though. Other alternative options include:
+ + suppressing the constructor
+ + using a before-deserialization callback to clear the list 
+* `AsReference` - enables reference tracking of the sub-object; this uses a **very different** serialization layout, but will only serialize that object **once** (giving it a unique token for referencing). This allows full-graph support for otherwise cyclic graphs. This can also be used to great effect to efficiently store common strings that are otherwise repeated many times in the data
+* `DynamicType` - stores additional Type information with the type (by default it includes the `AssemblyQualifiedName`, although this can be controlled by the user). This makes it possible to serialize weak models, i.e. where object is used for property members, however currently this is limited to **contract** types (not primitives), and does not work for types with inheritance (these limitations may be removed at a later time). Like with `AsReference`, this uses a very different layout format 
 
 ## Inheritance
 
