@@ -7,7 +7,7 @@ The simplest way to get started is simply to write your data; for example (I'll 
 
     class Person {
         public int Id {get;set;}
-        public string Name {get;set:}
+        public string Name {get;set;}
         public Address Address {get;set;}
     }
     class Address {
