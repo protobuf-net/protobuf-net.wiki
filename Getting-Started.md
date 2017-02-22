@@ -108,3 +108,27 @@ There is no special significance in the 7 above; it is an integer key, just like
 ## Don't Like Attributes?
 
 In v2, everything that can be done with attributes can also be configured at runtime via RuntimeTypeModel. The `Serializer.*` methods are basically just shortcuts to `RuntimeTypeModel.Default.*`, so to manipulate the behaviour of `Serializer.*`, you must configure `RuntimeTypeModel.Default`. 
+
+## Collections
+
+There are 2 ways you can serialzie/deserialize collections of items.  
+
+You can serialize IEnumerable<T> this way
+
+    ProtoBuf.Serializer.Serialize(stream, items);
+
+Then you can deserialize the collection this way
+
+    ProtoBuf.Serializer.DeserializeItems<T>(stream, ProtoBuf.PrefixStyle.Base128, 1));
+
+Another way is calling `Serializer.SerializeWithLengthPrefix` specifying prefix style and field numer like this
+
+    ProtoBuf.Serializer.SerializeWithLengthPrefix(stream, item, ProtoBuf.PrefixStyle.Base128, fieldNumber: 1);
+
+And then deserialize items calling `Serializer.DeserializeWithLengthPrefix` specifying prefix length and field number like this 
+
+    T item;
+    while ((item = ProtoBuf.Serializer.DeserializeWithLengthPrefix<T>(stream, ProtoBuf.PrefixStyle.Base128, fieldNumber: 1)) != null)
+    {
+        // do stuff here
+    }
