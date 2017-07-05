@@ -39,7 +39,7 @@ Protobuf-net needs to know about inheritance in advance, via `[ProtoInclude]`. S
 Enums can be marked with `[ProtoEnum]`, but this is not required, unless you specifically need to override the values used on the wire.
 ## Callbacks
 
-Protobuf-net supports the usual callback APIs, including `[OnSerializing]`, `[OnSerialized]`, `[OnDeserializing]`, `[OnDeserialized]`, `[ProtoBeforeSerialization]`, `[ProtoBeforeDeserialization]`, `[ProtoAfterSerialization]`, `[ProtoAfterDserialization]`.
+Protobuf-net supports the usual callback APIs, including `[OnSerializing]`, `[OnSerialized]`, `[OnDeserializing]`, `[OnDeserialized]`, `[ProtoBeforeSerialization]`, `[ProtoBeforeDeserialization]`, `[ProtoAfterSerialization]`, `[ProtoAfterDeserialization]`.
 ## Why duplicate?
 
 Not all frameworks have all attributes, so protobuf-net supplies a set that can be used anywhere, but also _tries_ to let you use your existing attributes where possible. Unless you are using the additional settings on the protobuf-net specific attributes, they work identically - for example, a type marked using `[ProtoContract]` and `[ProtoMember]` (without custom settings) will operate identically to a type marked using `[DataContract]` and `[DataMember]`. 
