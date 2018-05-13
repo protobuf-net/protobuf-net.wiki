@@ -22,7 +22,7 @@ That is a good start, but **by itself** is not enough for protobuf-net. Unlike `
         [ProtoMember(1)]
         public int Id {get;set;}
         [ProtoMember(2)]
-        public string Name {get;set:}
+        public string Name {get;set;}
         [ProtoMember(3)]
         public Address Address {get;set;}
     }
