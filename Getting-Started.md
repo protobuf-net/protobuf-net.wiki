@@ -98,7 +98,7 @@ You must deploy the protobuf-net dll alongside your project. Make sure you deplo
 Inheritance must be explicitly declared, in a similar way that if must for ## XmlSerializer and ## DataContractSerializer. This is done via `[ProtoInclude(...)]` on each type with known sub-types:
 
     [ProtoContract]
-    [ProtoInclude(7, typeof(SomeDerivedType)]
+    [ProtoInclude(7, typeof(SomeDerivedType))]
     class SomeBaseType {...}
 
     [ProtoContract]
